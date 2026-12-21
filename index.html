@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRAN Games</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#0b1020;
+color:white;
+}
+header{
+padding:22px;
+background:#151d35;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#00e5a0}
+.hero{
+text-align:center;
+padding:75px 15px;
+background:linear-gradient(135deg,#142c50,#101020);
+}
+.hero h1{font-size:38px}
+.hero p{color:#b8c5d9}
+.games{
+padding:30px 20px;
+max-width:1000px;
+margin:auto;
+}
+.card{
+background:#19233d;
+padding:25px;
+border-radius:18px;
+text-align:center;
+margin-top:20px;
+border:1px solid #293958;
+}
+button{
+background:#00d99a;
+border:0;
+padding:14px 30px;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+footer{text-align:center;padding:35px;color:#8290a9}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 IRAN GAMES</div>
+<div>خانه | بازی‌ها</div>
+</header>
+
+<section class="hero">
+<h1>به دنیای بازی‌ها خوش آمدید!</h1>
+<p>بهترین بازی‌های آنلاین در IRAN GAMES</p>
+<button onclick="document.getElementById('games').scrollIntoView()">
+مشاهده بازی‌ها
+</button>
+</section>
+
+<section class="games" id="games">
+<h2>🎮 بازی‌های ما</h2>
+
+<div class="card">
+<h2>بازی اول</h2>
+<p>به‌زودی در سایت قرار می‌گیرد!</p>
+<button onclick="alert('بازی به‌زودی اضافه می‌شود!')">
+بازی کن
+</button>
+</div>
+
+</section>
+
+<footer>
+© 2026 IRAN GAMES
+<br><br>
+ساخته شده با ❤️
+</footer>
+
+</body>
+</html>
