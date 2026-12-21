@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شکار سکه | IRAN GAMES</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#091225;
+color:white;
+font-family:tahoma;
+text-align:center;
+}
+header{
+padding:20px;
+color:#00e5a0;
+font-size:25px;
+}
+.panel{
+background:#192744;
+margin:20px;
+padding:20px;
+border-radius:20px;
+}
+button{
+background:#00d99b;
+border:0;
+padding:15px 35px;
+border-radius:12px;
+font-size:18px;
+cursor:pointer;
+}
+#area{
+height:350px;
+background:#101d38;
+margin:20px;
+border-radius:20px;
+position:relative;
+overflow:hidden;
+}
+#coin{
+position:absolute;
+font-size:40px;
+cursor:pointer;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<header>🎮 IRAN GAMES</header>
+
+<div class="panel">
+<h1>🪙 شکار سکه</h1>
+<p>در ۳۰ ثانیه تا می‌توانی سکه جمع کن!</p>
+<h2>امتیاز: <span id="score">0</span></h2>
+<h3>زمان: <span id="time">30</span></h3>
+<button onclick="start()">شروع بازی</button>
+</div>
+
+<div id="area">
+<div id="coin" onclick="collect()">🪙</div>
+</div>
+
+<script>
+let score=0;
+let time=30;
+let timer;
+let playing=false;
+
+function start(){
+clearInterval(timer);
+score=0;
+time=30;
+playing=true;
+document.getElementById("score").innerText=score;
+document.getElementById("time").innerText=time;
+document.getElementById("coin").style.display="block";
+moveCoin();
+
+timer=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+
+if(time<=0){
+clearInterval(timer);
+playing=false;
+document.getElementById("coin").style.display="none";
+alert("بازی تمام شد! امتیاز تو: "+score);
+}
+},1000);
+}
+
+function moveCoin(){
+let area=document.getElementById("area");
+let coin=document.getElementById("coin");
+coin.style.left=Math.random()*(area.clientWidth-55)+"px";
+coin.style.top=Math.random()*(area.clientHeight-55)+"px";
+}
+
+function collect(){
+if(!playing)return;
+score++;
+document.getElementById("score").innerText=score;
+moveCoin();
+}
+</script>
+
+</body>
+</html>
