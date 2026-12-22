@@ -1,64 +1,112 @@
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IRAN GAMES</title>
+<title>شکار سکه | IRAN GAMES</title>
 <style>
+*{box-sizing:border-box}
 body{
-margin:0;
-background:#091225;
-color:white;
-font-family:tahoma;
-text-align:center;
+margin:0;background:#091225;color:white;
+font-family:tahoma;text-align:center;
 }
 header{
-background:#172440;
-padding:25px;
-color:#00e5a0;
-font-size:28px;
-font-weight:bold;
+background:#172440;padding:20px;
+color:#00e5a0;font-size:25px;font-weight:bold;
 }
-.hero{padding:55px 10px}
-.card{
-background:#192b49;
-margin:20px auto;
-padding:25px;
-border-radius:20px;
-max-width:400px;
+.info{
+display:flex;justify-content:center;gap:12px;
+flex-wrap:wrap;margin:20px;
+}
+.box{
+background:#192b49;padding:14px 22px;
+border-radius:12px;font-size:17px;
+}
+#arena{
+position:relative;overflow:hidden;
+width:92%;max-width:650px;height:420px;
+margin:20px auto;background:linear-gradient(#173c5c,#087b68);
+border:3px solid #00e5a0;border-radius:20px;
+}
+#coin{
+position:absolute;font-size:48px;
+cursor:pointer;user-select:none;
+display:none;transform:translate(-50%,-50%);
 }
 button{
-background:#00d99a;
-border:0;
-padding:15px 35px;
-border-radius:12px;
-font-size:18px;
-font-weight:bold;
+background:#00d99a;border:0;padding:14px 28px;
+border-radius:12px;font-size:18px;font-weight:bold;
+cursor:pointer;margin:8px;
 }
-a{text-decoration:none;color:#071b19}
+#message{font-size:19px;margin:15px}
 </style>
 </head>
-<body>
+<body><header>🪙 شکار سکه | IRAN GAMES</header><div class="info">
+<div class="box">امتیاز: <span id="score">0</span></div>
+<div class="box">زمان: <span id="time">30</span></div>
+<div class="box">رکورد: <span id="best">0</span></div>
+</div><button onclick="startGame()">شروع بازی</button>
 
-<header>🎮 IRAN GAMES</header>
+<div id="message">روی شروع بازی بزن و سکه‌ها رو شکار کن!</div><div id="arena">
+<div id="coin" onclick="collectCoin()">🪙</div>
+</div><script>
+let score=0;
+let time=30;
+let timer=null;
+let playing=false;
 
-<div class="hero">
-<h1>به دنیای بازی‌ها خوش آمدید!</h1>
-<p>بازی‌های آنلاین ایرانی</p>
-</div>
+const coin=document.getElementById("coin");
+const arena=document.getElementById("arena");
+const scoreText=document.getElementById("score");
+const timeText=document.getElementById("time");
+const bestText=document.getElementById("best");
+const message=document.getElementById("message");
 
-<div class="card">
-<h2>🪙 شکار سکه</h2>
-<p>سکه جمع کن و رکورد بزن!</p>
-<button>
-<a href="game1.html">شروع بازی</a>
-</button>
-</div>
+let best=Number(localStorage.getItem("iranCoinBest")||0);
+bestText.textContent=best;
 
-<footer>
-<p>© IRAN GAMES 2026</p>
-</footer>
+function moveCoin(){
+const x=25+Math.random()*(arena.clientWidth-50);
+const y=25+Math.random()*(arena.clientHeight-50);
+coin.style.left=x+"px";
+coin.style.top=y+"px";
+}
 
-</body>
+function startGame(){
+clearInterval(timer);
+score=0;
+time=30;
+playing=true;
+scoreText.textContent=score;
+timeText.textContent=time;
+message.textContent="سریع باش! سکه‌ها رو جمع کن!";
+coin.style.display="block";
+moveCoin();
+
+timer=setInterval(()=>{
+time--;
+timeText.textContent=time;
+if(time<=0) endGame();
+},1000);
+}
+
+function collectCoin(){
+if(!playing)return;
+score++;
+scoreText.textContent=score;
+if(score>best){
+best=score;
+bestText.textContent=best;
+localStorage.setItem("iranCoinBest",best);
+}
+moveCoin();
+}
+
+function endGame(){
+playing=false;
+clearInterval(timer);
+coin.style.display="none";
+message.textContent="🏆 بازی تمام شد! امتیاز تو: "+score;
+}
+</script></body>
 </html>
